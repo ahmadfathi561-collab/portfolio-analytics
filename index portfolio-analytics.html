@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات بورتفوليو أحمد فتحي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060913;color:#f8fafc;font-family:Cairo,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 85% 0,rgba(56,189,248,.18),transparent 32%),radial-gradient(circle at 5% 20%,rgba(124,58,237,.2),transparent 34%);pointer-events:none}
+.wrap{position:relative;width:min(1180px,100%);margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+h1{margin:0;font-size:clamp(28px,4vw,44px)} .sub{color:#9aa8c7;margin-top:6px}
+.card{background:rgba(15,23,42,.78);border:1px solid rgba(148,163,255,.18);border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.3);backdrop-filter:blur(16px)}
+.login{max-width:460px;margin:8vh auto}.login h2{margin-top:0}
+label{display:block;color:#cbd5e1;font-weight:800;margin:14px 0 7px}
+input,select{width:100%;padding:13px 15px;border-radius:13px;border:1px solid rgba(148,163,255,.25);background:#0b1222;color:white;font:inherit}
+button{border:0;border-radius:13px;padding:12px 18px;background:linear-gradient(115deg,#2563eb,#4f46e5,#0891b2);color:white;font:inherit;font-weight:900;cursor:pointer}
+button.secondary{background:rgba(148,163,255,.12);border:1px solid rgba(148,163,255,.25)}
+.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.toolbar>div{min-width:150px}
+.hidden{display:none!important}.error{color:#fda4af;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);padding:12px;border-radius:13px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.kpi small{color:#9aa8c7;font-weight:800}.kpi b{display:block;font-size:34px;margin-top:6px}.kpi span{color:#7dd3fc;font-size:13px}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+h2{margin:0 0 18px;font-size:21px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid rgba(148,163,255,.13);text-align:right;vertical-align:top}th{color:#9aa8c7}
+.bar-row{display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+.bar{height:12px;background:rgba(148,163,255,.13);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#38bdf8,#f59e0b);border-radius:99px}
+.empty{color:#9aa8c7;padding:18px 0}.recent{overflow:auto}.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.13);color:#7dd3fc;font-size:12px;font-weight:800}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}}
+@media(max-width:520px){.kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:27px}.wrap{padding-inline:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="loginView" class="card login">
+    <h2>📊 إحصائيات البورتفوليو</h2>
+    <p class="sub">لوحة خاصة خارج موقع البورتفوليو. سجّل بنفس حساب المالك المستخدم في لوحة Aroma &amp; Velvet.</p>
+    <form id="loginForm">
+      <label>البريد الإلكتروني</label><input id="email" type="email" required autocomplete="username">
+      <label>كلمة المرور</label><input id="password" type="password" required autocomplete="current-password">
+      <button style="width:100%;margin-top:18px">دخول</button>
+      <div id="loginError" class="error hidden"></div>
+    </form>
+  </section>
+
+  <section id="dashboardView" class="hidden">
+    <header>
+      <div><h1>إحصائيات البورتفوليو</h1><div class="sub" id="lastEvent">جارٍ التحميل…</div></div>
+      <div class="toolbar">
+        <div><label>الفترة</label><select id="days"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يوم</option><option value="90">آخر 90 يوم</option><option value="365">آخر سنة</option></select></div>
+        <button id="refreshBtn">تحديث</button><button id="logoutBtn" class="secondary">خروج</button>
+      </div>
+    </header>
+    <div id="dashError" class="error hidden"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <section class="card"><h2>الزيارات اليومية</h2><div id="daily"></div></section>
+      <section class="card"><h2>مصادر الزيارات</h2><div id="sources"></div></section>
+    </div>
+    <div class="grid2">
+      <section class="card"><h2>المشاريع الأكثر فتحاً</h2><div id="projects"></div></section>
+      <section class="card"><h2>الأقسام التي وصل لها الزوار</h2><div id="sections"></div></section>
+    </div>
+    <div class="grid2">
+      <section class="card"><h2>أهم النقرات والتواصل</h2><div id="clicks"></div></section>
+      <section class="card"><h2>الأجهزة واللغات</h2><div id="devices"></div><hr style="border-color:rgba(148,163,255,.15)"><div id="languages"></div></section>
+    </div>
+    <section class="card recent"><h2>أحدث الأحداث</h2><div id="recent"></div></section>
+  </section>
+</main>
+<script>
+const SUPABASE_URL='https://canlstooqhtrcdmevmjv.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_aD3ftQjn9_XzPSSSoCW1Fw_j3HVcH8e';
+let accessToken=sessionStorage.getItem('portfolio-analytics-token')||'';
+const $=id=>document.getElementById(id);
+const projectNames={aroma:'Aroma & Velvet',tohammy:'El Tohammy Pro',ai:'AI Operations Agent',aurora:'AURORA',sunset:'Sunset Escape'};
+const sectionNames={home:'الرئيسية',services:'الخدمات',projects:'المشاريع',process:'طريقة العمل',about:'من أنا',contact:'التواصل'};
+const eventNames={page_view:'دخول البورتفوليو',section_view:'مشاهدة قسم',project_open:'فتح تفاصيل مشروع',project_live_click:'فتح المشروع الحي',contact_click:'نقرة تواصل',click:'نقرة'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number(v||0).toLocaleString('ar-EG');
+function table(headers,rows){if(!rows.length)return '<div class="empty">لا توجد بيانات في الفترة المختارة بعد.</div>';return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
+function bars(items,labelKey,valueKey){const max=Math.max(1,...items.map(x=>Number(x[valueKey]||0)));if(!items.length)return '<div class="empty">لا توجد بيانات بعد.</div>';return items.map(x=>`<div class="bar-row"><span>${esc(x[labelKey])}</span><div class="bar"><i style="width:${Math.max(3,Number(x[valueKey]||0)/max*100)}%"></i></div><b>${num(x[valueKey])}</b></div>`).join('')}
+async function load(){
+  $('dashError').classList.add('hidden');
+  let data=null,error=null;
+  try{
+    const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/get_portfolio_analytics',{
+      method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+accessToken,'Content-Type':'application/json'},
+      body:JSON.stringify({p_days:Number($('days').value)})
+    });
+    data=await res.json().catch(()=>null);
+    if(!res.ok)error=new Error(data?.message||('HTTP '+res.status));
+  }catch(e){error=e}
+  if(error){$('dashError').textContent='تعذر تحميل الإحصائيات: '+error.message+' — تأكد أن ملف SQL تم تشغيله وأن حسابك Owner/Admin.';$('dashError').classList.remove('hidden');return}
+  const s=data.summary||{};
+  const conversion=s.visitors?Math.round((s.contact_clicks||0)/s.visitors*100):0;
+  $('lastEvent').textContent=s.last_event_at?'آخر حدث: '+new Date(s.last_event_at).toLocaleString('ar-EG'):'لا توجد أحداث مسجلة بعد';
+  const kpis=[
+    ['الزوار الفريدون',s.visitors,'أشخاص دخلوا البورتفوليو'],['الجلسات',s.sessions,'مرات الدخول'],
+    ['مشاهدات الصفحة',s.page_views,'Page views'],['فتح تفاصيل المشاريع',s.project_opens,'Quick view'],
+    ['فتح المشاريع الحية',s.project_live_clicks,'روابط المشاريع'],['نقرات التواصل',s.contact_clicks,'واتساب / نموذج / بريد'],
+    ['معدل نقر التواصل',conversion+'%','من الزوار'],['كل الأحداث',s.events,'إجمالي التفاعلات']
+  ];
+  $('kpis').innerHTML=kpis.map(x=>`<article class="card kpi"><small>${x[0]}</small><b>${typeof x[1]==='string'?x[1]:num(x[1])}</b><span>${x[2]}</span></article>`).join('');
+  $('daily').innerHTML=bars((data.daily||[]).slice(-14).map(d=>({label:new Date(d.day).toLocaleDateString('ar-EG',{day:'numeric',month:'short'}),visitors:d.visitors})),'label','visitors');
+  $('sources').innerHTML=table(['المصدر','الزوار','المشاهدات'],(data.sources||[]).map(x=>`<tr><td dir="ltr">${esc(x.source)}</td><td>${num(x.visitors)}</td><td>${num(x.page_views)}</td></tr>`));
+  $('projects').innerHTML=table(['المشروع','فتح التفاصيل','فتح الحي','الزوار'],(data.projects||[]).map(x=>`<tr><td>${esc(projectNames[x.project_key]||x.project_key)}</td><td>${num(x.opens)}</td><td>${num(x.live_clicks)}</td><td>${num(x.visitors)}</td></tr>`));
+  $('sections').innerHTML=bars((data.sections||[]).map(x=>({label:sectionNames[x.section_id]||x.section_id,views:x.views})),'label','views');
+  $('clicks').innerHTML=table(['النوع','العنصر','النقرات'],(data.clicks||[]).map(x=>`<tr><td><span class="pill">${esc(eventNames[x.event_type]||x.event_type)}</span></td><td>${esc(x.element_label||x.target_host||'—')}</td><td>${num(x.clicks)}</td></tr>`));
+  $('devices').innerHTML=bars((data.devices||[]).map(x=>({label:{mobile:'موبايل',tablet:'تابلت',desktop:'كمبيوتر'}[x.device_type]||x.device_type,visitors:x.visitors})),'label','visitors');
+  $('languages').innerHTML=bars((data.languages||[]).map(x=>({label:x.language==='ar'?'العربية':x.language==='en'?'الإنجليزية':x.language,visitors:x.visitors})),'label','visitors');
+  $('recent').innerHTML=table(['الوقت','الحدث','التفاصيل','الجهاز'],(data.recent||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString('ar-EG')}</td><td>${esc(eventNames[x.event_type]||x.event_type)}</td><td>${esc(projectNames[x.project_key]||sectionNames[x.section_id]||x.element_label||x.event_name||'—')}</td><td>${esc(x.device_type||'—')}</td></tr>`));
+}
+function showDashboard(){
+  $('loginView').classList.toggle('hidden',!!accessToken);
+  $('dashboardView').classList.toggle('hidden',!accessToken);
+  if(accessToken)load();
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginError').classList.add('hidden');
+  let data=null;
+  try{
+    const res=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{
+      method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})
+    });
+    data=await res.json().catch(()=>null);
+    if(!res.ok||!data?.access_token)throw new Error('login failed');
+    accessToken=data.access_token;
+    sessionStorage.setItem('portfolio-analytics-token',accessToken);
+  }catch(e){$('loginError').textContent='بيانات الدخول غير صحيحة أو الحساب غير مفعّل.';$('loginError').classList.remove('hidden');return}
+  showDashboard();
+});
+$('refreshBtn').onclick=load;$('days').onchange=load;
+$('logoutBtn').onclick=()=>{accessToken='';sessionStorage.removeItem('portfolio-analytics-token');showDashboard()};
+showDashboard();
+</script>
+</body>
+</html>
